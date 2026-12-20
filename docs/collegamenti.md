@@ -83,7 +83,7 @@ C0…C9: un partitore come nel test 6 su ognuno (5 flex + 5 FSR).
 
 ## Test 9: ESP-NOW
 
-Nessun filo: due C3, ognuno con la sua USB (Mac o caricatore).
+Nessun filo: due C3, ognuno con la sua USB (computer o caricatore).
 
 ## Test 10: EMG (modulo rosso con jack, pin +VS GND -VS / SIG GND)
 
@@ -102,4 +102,4 @@ SIG del modulo ── 22 kΩ ──┬── GPIO3 del C3
 
 - Misura il punto GPIO3 col multimetro (pugno stretto) prima di collegarlo: < 3,3 V.
 - Il modulo NON va alimentato dal 3V3 del C3: +VS viene dal pin 5V.
-- Mac a batteria, caricatore staccato. Vedi la sezione sicurezza del README.
+- Portatile a batteria, alimentatore staccato. Vedi la sezione sicurezza del README.

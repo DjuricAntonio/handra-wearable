@@ -15,6 +15,7 @@ programma di prova per ogni sensore del wearable Handra. Lingua: italiano.
   `pio device list`. Con più schede: `--upload-port` / `--port`.
 - `tools/serial_logger.py`: salva la seriale in CSV con timestamp del computer.
 - Output dei test: righe CSV, con intestazione stampata all'avvio.
-- Sensori sempre a 3V3. Test EMG solo con il Mac a batteria (sicurezza).
+- Sensori sempre a 3V3. Test EMG solo con il portatile a batteria (sicurezza).
+- Computer: Windows principale, Mac secondario. Porte: COMx / /dev/cu.usbmodem*.
 - Registro dei risultati: `docs/registro-test.md`. Inventario: `docs/inventario.xlsx`
   (aggiornalo quando arriva o si rompe un pezzo).

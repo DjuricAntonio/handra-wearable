@@ -8,7 +8,7 @@
 //   -VS = polo (-) della batteria (-9 V).
 // SICUREZZA: SIG puo' arrivare quasi a +VS (+5 V, o +9 V con due batterie). Va SEMPRE nel partitore
 //   SIG -- 22k -- (GPIO3) -- 10k -- GND     (9 V diventano ~2,8 V)
-// Con gli elettrodi addosso il Mac va a batteria, caricatore staccato.
+// Con gli elettrodi addosso il portatile va a batteria, alimentatore staccato.
 //
 // Atteso: a muscolo rilassato "sig_v" vicino a 0; stringendo il pugno sale
 // in modo netto e torna giu' quando rilassi.

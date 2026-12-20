@@ -2,7 +2,7 @@
 
 Dieci piccoli programmi di prova per controllare che ogni scheda e ogni sensore
 del wearable funzioni, prima di iniziare lo sviluppo vero. Niente Raspberry Pi
-per ora: tutto va dal Mac via USB.
+per ora: tutto va dal computer (Windows o Mac) via USB.
 
 La scheda principale dei test è l'**ESP32-C3 SuperMini**. Ogni test esiste
 anche per l'ESP32-S3 DevKitC-1 (environment `s3_…`), se più avanti lo prendi
@@ -15,55 +15,74 @@ L'inventario dell'hardware (cosa c'è, cosa è saldato, cosa manca) è in
 
 ---
 
-## 1. Preparare il Mac (una volta sola)
+## 1. Preparare il computer (una volta sola)
 
-1. Installa PlatformIO da Terminale:
-   ```bash
-   brew install platformio
-   ```
-   Senza Homebrew: `python3 -m pip install --user platformio` (oppure in VS Code
-   l'estensione **PlatformIO IDE**, che fa lo stesso con dei pulsanti).
-2. Entra nella cartella del progetto:
-   ```bash
-   cd ~/dev/handra-wearable
-   ```
-3. Al primo `pio run` PlatformIO scarica il compilatore per ESP32 (qualche
-   centinaio di MB, 2-5 minuti). Le volte dopo è veloce.
-4. Per il logger in CSV (facoltativo): `python3 -m pip install --user pyserial`.
+La guida grafica con gli schemi dei fili e questi stessi comandi, con un
+selettore Windows/Mac, è un artefatto su Claude (chiedi il link ad Antonio).
 
-Driver: sul Mac M4 i convertitori USB-seriale CH340/CH343 e la USB nativa
-degli ESP32 funzionano senza installare nulla. Se una scheda non compare in
+### Windows (principale)
+
+1. Installa [VS Code](https://code.visualstudio.com/) e, dentro VS Code,
+   l'estensione **PlatformIO IDE** (icona Estensioni, cerca "PlatformIO").
+2. Installa [Git per Windows](https://git-scm.com/download/win) e scarica il
+   progetto (oppure "Code → Download ZIP" su GitHub):
+   ```powershell
+   cd ~
+   git clone https://github.com/DjuricAntonio/handra-wearable
+   ```
+3. In VS Code: File → Apri cartella → `handra-wearable`. Dalla barra laterale di
+   PlatformIO (icona a forma di alieno) scegli **New Terminal**: in quel
+   terminale il comando `pio` funziona.
+4. Per il logger in CSV (facoltativo): `py -m pip install pyserial`.
+
+Driver: Windows 10 e 11 riconoscono la USB nativa del C3 senza installare
+nulla; la scheda compare come **COM3**, **COM4**… (anche in Gestione
+dispositivi → Porte).
+
+### Mac
+
+1. `brew install platformio` (oppure VS Code + PlatformIO IDE come su Windows).
+2. `cd ~/dev/handra-wearable` e `git pull`.
+3. Logger (facoltativo): `python3 -m pip install --user pyserial`.
+
+La scheda compare come `/dev/cu.usbmodem…`, senza driver.
+
+Su entrambi: al primo `pio run` PlatformIO scarica il compilatore per ESP32
+(qualche centinaio di MB, 2-5 minuti). Se una scheda non compare in
 `pio device list`, il colpevole quasi sempre è un cavo USB-C solo-ricarica.
 
 ## 2. I comandi che userai sempre
 
+Uguali su Windows e Mac:
 ```bash
-pio device list                          # quali porte vede il Mac
+pio device list                          # quali porte vede il computer
 pio run -e c3_blink -t upload            # compila e carica il test
 pio device monitor -e c3_blink           # guarda l'output (esci con Ctrl+C)
 ```
 
-Con più schede collegate insieme indica la porta:
+Con più schede collegate insieme indica la porta (`COM5` su Windows,
+`/dev/cu.usbmodem1101` su Mac):
 ```bash
-pio run -e c3_espnow_node -t upload --upload-port /dev/cu.usbmodem1101
-pio device monitor -e c3_espnow_node --port /dev/cu.usbmodem1101
+pio run -e c3_espnow_node -t upload --upload-port COM5
+pio device monitor -e c3_espnow_node --port COM5
 ```
-
-Nomi delle porte sul Mac:
-- **ESP32-C3 SuperMini**: una sola USB-C, compare come `/dev/cu.usbmodem…`.
-- **ESP32-S3** (se lo prendi): USB-C marcata **COM**/UART, compare come `/dev/cu.usbserial-…`.
 
 Se il caricamento fallisce con *Failed to connect / No serial data received*:
 - **C3**: scollega, tieni premuto **BOOT** mentre ricolleghi la USB, rilascia,
   riprova. Dopo il caricamento premi **RST**. Serve quasi sempre solo la prima volta.
 - **S3**: tieni premuto **BOOT**, premi e rilascia **RST**, rilascia BOOT, riprova.
 
-Il monitor si apre sempre a 115200 baud. Per salvare l'output in CSV con l'ora del Mac:
-```bash
-python3 tools/serial_logger.py --list
-python3 tools/serial_logger.py /dev/cu.usbserial-110 -o logs/bno055.csv
+Il monitor si apre sempre a 115200 baud. Per salvare l'output in CSV con l'ora
+del computer (chiudi prima il monitor: la porta la può usare un programma alla volta):
+```powershell
+# Windows
+py tools\serial_logger.py --list
+py tools\serial_logger.py COM5 -o logs\bno055.csv
 ```
-(chiudi prima il monitor: la porta la può usare un programma alla volta).
+```bash
+# Mac
+python3 tools/serial_logger.py /dev/cu.usbmodem1101 -o logs/bno055.csv
+```
 
 ---
 
@@ -139,9 +158,9 @@ GND (0x48); per averne 3 sullo stesso bus, ADDR a GND, VDD e SDA → 0x48, 0x49,
 **8 – sync.** LED 5 mm con resistenza 220-330 Ω. Inquadra il LED col telefono
 e premi: è il segnale che userai per allineare video e sensori.
 
-**9 – ESP-NOW.** Carica `c3_espnow_hub` su un C3 (al Mac) e
+**9 – ESP-NOW.** Carica `c3_espnow_hub` su un C3 (al computer) e
 `c3_espnow_node` su un altro C3. Il nodo può stare su un caricatore USB
-qualsiasi o su un'altra porta del Mac. Con più nodi, caricalo su 2-3 C3: l'hub
+qualsiasi o su un'altra porta del computer. Con più nodi, caricalo su 2-3 C3: l'hub
 li conta separatamente. Apri due finestre del Terminale, un monitor per
 scheda. Poi allontana il C3 di qualche metro e mettilo dietro il corpo: è la
 situazione reale del braccio.
@@ -161,9 +180,10 @@ situazione reale del braccio.
 - `SIG` non è il segnale grezzo ma l'**inviluppo** (già raddrizzato e
   filtrato) e può arrivare quasi a +VS (5-9 V). Al C3 ci va **solo attraverso il
   partitore** `SIG → 22 kΩ → GPIO3 → 10 kΩ → GND` (9 V diventano 2,8 V).
-- Con gli elettrodi addosso il Mac **deve andare a batteria**: stacca il
-  caricatore. In alternativa passa dall'isolatore ADuM3160 (lato isolato
-  all'ESP32). Niente monitor esterno HDMI collegato nel frattempo.
+- Con gli elettrodi addosso il computer **deve essere un portatile a
+  batteria**: stacca l'alimentatore. Con un PC fisso passa sempre
+  dall'isolatore ADuM3160 (lato isolato all'ESP32). Niente monitor esterno
+  né cavo di rete collegati nel frattempo.
 - **Prima di collegare il partitore al C3**, misura col multimetro il punto
   centrale del partitore rispetto a GND mentre stringi forte il pugno: deve
   restare sotto 3,3 V.
