@@ -28,7 +28,7 @@ void setup() {
   Wire.beginTransmission(ADDR);
   if (Wire.endTransmission() != 0) ADDR = 0x69;
   uint8_t who = readReg(0x75);
-  Serial.printf("[mpu] indirizzo 0x%02X  WHO_AM_I=0x%02X (0x68 originale, 0x70/0x72/0x98 cloni)\n", ADDR, who);
+  Serial.printf("[mpu] indirizzo 0x%02X  WHO_AM_I=0x%02X (0x68 originale, 0x70/0x72/0x74/0x98 cloni)\n", ADDR, who);
   writeReg(0x6B, 0x00);  // esci dallo sleep
   writeReg(0x1B, 0x00);  // giroscopio +-250 deg/s
   writeReg(0x1C, 0x00);  // accelerometro +-2 g

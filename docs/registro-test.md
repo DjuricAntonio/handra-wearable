@@ -23,7 +23,7 @@ Data: ____  Chi: ____
 | BNO055 #5 | | ☐ | |
 | PCA9548A #1 | | ☐ | IMU insieme: |
 | PCA9548A #2 | | ☐ | |
-| MPU-6050 #1 | | ☐ | WHO_AM_I: |
+| MPU-6050 #1 | 0x68 | ☑ | WHO_AM_I 0x74 (clone). Fermo: az 1,095 g (offset ~+9%), gx 2,2 °/s, rumore basso. 20/12 |
 | MPU-6050 #2 | | ☐ | |
 | MPU-6050 #3 | | ☐ | |
 | ADS1115 #1 | | ☐ | |
