@@ -100,7 +100,7 @@ I pin usati sono tutti in `include/board.h`: se colleghi diversamente, cambia l�
 | 7 | `c3_mux4067` | C3 + HW-178 | **dopo aver saldato i pin dell'HW-178** | ogni canale cambia solo col suo sensore |
 | 8 | `c3_sync` | C3 + LED + pulsante | evento di sincronizzazione | premi: LED acceso 200 ms e riga `SYNC,…` |
 | 9 | `c3_espnow_hub` + `c3_espnow_node` | 2-4 C3 | radio tra nodi e hub | eco vicino al 100%, RTT di pochi ms, `persi` fermo |
-| 10 | `c3_emg` | C3 + 1 modulo EMG + 2 batterie 9 V | attivazione muscolare (inviluppo) | stringendo il pugno `sig_v` sale nettamente |
+| 10 | `c3_emg` | C3 + 1 modulo EMG + batteria 9 V | attivazione muscolare (inviluppo) | stringendo il pugno `sig_v` sale nettamente |
 
 Pin del C3 usati dai test (tutti in `include/board.h`): I2C **SDA = GPIO6,
 SCL = GPIO7**; LED a bordo GPIO8; sync LED GPIO10 e pulsante GPIO5; EMG GPIO3;
@@ -154,11 +154,12 @@ situazione reale del braccio.
 
 - **I tuoi moduli** (rossi, pin `+VS GND -VS` e `SIG GND`) sono cloni del
   "Muscle Sensor V3": vogliono un'alimentazione **doppia**, +VS e −VS
-  rispetto a GND. Il modo più semplice: due batterie da 9 V con le clip, in
-  serie; il punto in mezzo (− della prima, + della seconda) è GND, gli
-  estremi sono +VS e −VS. GND del modulo va anche al GND del C3.
+  rispetto a GND. Con una sola batteria da 9 V: **+VS** dal pin **5V** del C3,
+  **GND** del modulo al GND del C3 e al **+** della batteria, **−VS** al **−**
+  della batteria (−9 V). Con due batterie in serie puoi invece fare ±9 V,
+  con il punto centrale a GND.
 - `SIG` non è il segnale grezzo ma l'**inviluppo** (già raddrizzato e
-  filtrato) e può arrivare quasi a +9 V. Al C3 ci va **solo attraverso il
+  filtrato) e può arrivare quasi a +VS (5-9 V). Al C3 ci va **solo attraverso il
   partitore** `SIG → 22 kΩ → GPIO3 → 10 kΩ → GND` (9 V diventano 2,8 V).
 - Con gli elettrodi addosso il Mac **deve andare a batteria**: stacca il
   caricatore. In alternativa passa dall'isolatore ADuM3160 (lato isolato

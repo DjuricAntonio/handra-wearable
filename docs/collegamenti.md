@@ -88,9 +88,10 @@ Nessun filo: due C3, ognuno con la sua USB (Mac o caricatore).
 ## Test 10: EMG (modulo rosso con jack, pin +VS GND -VS / SIG GND)
 
 ```
-batteria 9V #1 (+) ── +VS del modulo
-batteria 9V #1 (−) ─┬─ batteria 9V #2 (+) ── GND del modulo ── GND del C3
-batteria 9V #2 (−) ── −VS del modulo
+C3 5V ──────────────────────── +VS del modulo
+C3 GND ──┬──────────────────── GND del modulo
+         └── (+) batteria 9 V
+             (−) batteria 9 V ─ −VS del modulo   (−9 V)
 
 SIG del modulo ── 22 kΩ ──┬── GPIO3 del C3
                           │
@@ -100,5 +101,5 @@ SIG del modulo ── 22 kΩ ──┬── GPIO3 del C3
 ```
 
 - Misura il punto GPIO3 col multimetro (pugno stretto) prima di collegarlo: < 3,3 V.
-- Il modulo NON va alimentato dal 3V3 del C3.
+- Il modulo NON va alimentato dal 3V3 del C3: +VS viene dal pin 5V.
 - Mac a batteria, caricatore staccato. Vedi la sezione sicurezza del README.

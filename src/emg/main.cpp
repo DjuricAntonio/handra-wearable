@@ -3,9 +3,10 @@
 // (raddrizzato e filtrato), da ~0 V a riposo fino a quasi +VS col muscolo
 // contratto. Per questo basta campionarlo a 200 Hz.
 //
-// ALIMENTAZIONE: doppia, +VS e -VS rispetto a GND (es. due batterie da 9 V
-// in serie, il punto centrale e' GND). GND del modulo = GND del C3.
-// SICUREZZA: SIG puo' arrivare a +9 V. Va SEMPRE nel partitore
+// ALIMENTAZIONE: doppia, +VS e -VS rispetto a GND. Con una sola batteria 9 V:
+//   +VS = pin 5V del C3,  GND = GND del C3 + polo (+) della batteria,
+//   -VS = polo (-) della batteria (-9 V).
+// SICUREZZA: SIG puo' arrivare quasi a +VS (+5 V, o +9 V con due batterie). Va SEMPRE nel partitore
 //   SIG -- 22k -- (GPIO3) -- 10k -- GND     (9 V diventano ~2,8 V)
 // Con gli elettrodi addosso il Mac va a batteria, caricatore staccato.
 //
