@@ -6,7 +6,7 @@ Data: ____  Chi: ____
 
 | Etichetta | Tipo | MAC | Test 1 blink | Note |
 |---|---|---|---|---|
-| C3-1 | ESP32-C3 SuperMini | | ☐ | |
+| C3-1 | ESP32-C3 SuperMini | AC:27:6E:77:1E:00 | ☑ | rev4, flash 4 MB, 20/12 dal Mac |
 | C3-2 | ESP32-C3 SuperMini | | ☐ | |
 | C3-3 | ESP32-C3 SuperMini | | ☐ | |
 | C3-4 | ESP32-C3 SuperMini | | ☐ | |

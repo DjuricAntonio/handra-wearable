@@ -42,6 +42,8 @@ dispositivi → Porte).
 ### Mac
 
 1. `brew install platformio` (oppure VS Code + PlatformIO IDE come su Windows).
+   Sui Mac con chip M serve anche Rosetta, perché il compilatore del C3
+   esiste solo per Intel: `softwareupdate --install-rosetta --agree-to-license`.
 2. `cd ~/dev/handra-wearable` e `git pull`.
 3. Logger (facoltativo): `python3 -m pip install --user pyserial`.
 
