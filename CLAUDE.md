@@ -16,6 +16,9 @@ programma di prova per ogni sensore del wearable Handra. Lingua: italiano.
 - `tools/serial_logger.py`: salva la seriale in CSV con timestamp del computer.
 - Output dei test: righe CSV, con intestazione stampata all'avvio.
 - Sensori sempre a 3V3. Test EMG solo con il portatile a batteria (sicurezza).
+- Architettura finale cablata, senza batterie: power bank → Raspberry Pi 4 → USB →
+  C3 hub → sensori a 3V3 (I2C via PCA9548A). Batteria 9 V solo per test EMG su
+  breadboard; nel wearable −VS da convertitore 5 V → −5 V (ICL7660/B0505).
 - Computer: Windows principale, Mac secondario. Porte: COMx / /dev/cu.usbmodem*.
 - Registro dei risultati: `docs/registro-test.md`. Inventario: `docs/inventario.xlsx`
   (aggiornalo quando arriva o si rompe un pezzo).

@@ -198,13 +198,20 @@ situazione reale del braccio.
 
 ---
 
-## 6. Dopo i test
+## 6. Dopo i test: l'architettura finale
 
-Quando il registro è compilato, i passi naturali sono: un hub che legge
-insieme IMU + ADS1115 + sync e manda tutto in un CSV unico; poi lo stesso
-dal Raspberry Pi (stesso `serial_logger.py`, gira identico sul Pi); poi i nodi
-C3 con il loro IMU via ESP-NOW; poi l'ADS1256 (va prima saldato) per l'EMG a 24 bit, che però ha senso
-solo con un modulo EMG che dia il segnale grezzo.
+Nel wearable **niente batterie**: un power bank alimenta il Raspberry Pi 4
+alla cintura, il Pi alimenta via USB il C3 hub, e il C3 alimenta a 3V3 tutti i
+sensori, cablati sul bus I2C attraverso il PCA9548A. La batteria da 9 V serve
+solo per provare l'EMG sulla breadboard: per il wearable un piccolo
+convertitore 5 V → −5 V (modulo ICL7660 o DC-DC B0505) darà il −VS ai moduli
+EMG prendendo il 5 V dalla USB. Il test ESP-NOW resta come prova facoltativa.
+
+I passi naturali sono: un hub che legge insieme IMU + ADS1115 + sync e manda
+tutto in un CSV unico; poi lo stesso dal Raspberry Pi (stesso
+`serial_logger.py`, gira identico sul Pi); poi l'ADS1256 (va prima saldato)
+per l'EMG a 24 bit, che però ha senso solo con un modulo EMG che dia il
+segnale grezzo.
 
 Il progetto ha un `CLAUDE.md`: apri Claude Code dentro questa cartella e può
 leggere codice, compilare e caricare i test sulle schede collegate.
